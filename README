@@ -1,3 +1,23 @@
 Mate, Beer, Coffee and Tschunk Counter for the r0ket
 
-When you push right in the main menu you can reset your stats
+Keys:
+  UP/DOWN   select a drink
+  ENTER     count one more
+  RIGHT     reset all counters (asks: ENTER = reset, any other key = no)
+  LEFT      exit
+
+The counts are kept in waste.cfg on the badge, one number per line.
+
+Runs on every r0ket firmware with the standard mono display (Nokia 1200).
+On a badge with a Nokia 1600 colour panel (controller ID 14) it draws in
+colour: coloured drink icons, the selected row highlighted, the total at
+the bottom.
+
+Build: copy waste.c into firmware/l0dable of the r0ket source tree and run
+"make waste.c0d" there; put waste.c0d onto the badge.
+
+Note: versions before this one kept a 1 KB buffer plus the file handle on
+the stack. Together with the file system calls this overran the l0dable
+stack into the firmware's variables; the badge could crash while writing
+waste.cfg and damage the FAT. This version keeps its stack small and
+reads and writes waste.cfg in the same format as before.
